@@ -11,6 +11,7 @@ export async function POST(request: NextRequest) {
     const programa = formData.get("programa") as string
     const ciclo = formData.get("ciclo") as string
     const titulo = formData.get("titulo") as string
+    const semestre = formData.get("semestre") as string
     const documento = formData.get("documento") as File
 
     // Configurar el transportador de nodemailer
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest) {
     const mailOptions = {
       from: "ramiro.mota.tb@gmail.com", // Reemplazar con el email desde el cual se enviará
       to: "ddocente.daa@upgch.edu.mx",
-      subject: `Secuencia Didáctica - Posgrado sin validar para Revisión - ${asignatura}`,
+      subject: `Secuencia Didáctica sin validar para Revisión - ${asignatura}`,
       html: `
            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
              <h2 style="color: #2563eb; border-bottom: 2px solid #2563eb; padding-bottom: 10px;">
@@ -58,6 +59,10 @@ export async function POST(request: NextRequest) {
                  <tr>
                    <td style="padding: 8px 0; font-weight: bold; color: #374151;">Asignatura:</td>
                    <td style="padding: 8px 0; color: #6b7280;">${asignatura}</td>
+                 </tr>
+                 <tr>
+                   <td style="padding: 8px 0; font-weight: bold; color: #374151;">Semestre:</td>
+                   <td style="padding: 8px 0; color: #6b7280;">${semestre}</td>
                  </tr>
                  <tr>
                    <td style="padding: 8px 0; font-weight: bold; color: #374151;">Nombre del Archivo:</td>
